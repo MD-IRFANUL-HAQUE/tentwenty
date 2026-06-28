@@ -1,0 +1,198 @@
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.hs-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  visibility: hidden;
+}
+
+.hs-slide.active {
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Single image — full cover, no split issues */
+.hs-slide__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.hs-slide__placeholder {
+  position: absolute;
+  inset: 0;
+  background: #111;
+}
+
+/* JS will create these clip divs dynamically for animation */
+.hs-clip-top,
+.hs-clip-bottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  z-index: 4;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hs-clip-top    { top: 0; }
+.hs-clip-bottom { bottom: 0; }
+
+.hs-clip-top .hs-clip-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 200%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.hs-clip-bottom .hs-clip-img {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  height: 200%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+
+/* ── Overlay content ── */
+.hs-content {
+  position: absolute;
+  bottom: 120px;
+  left: 48px;
+  z-index: 10;
+  color: #fff;
+}
+
+.hs-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0 0 8px;
+  opacity: 0.9;
+}
+
+.hs-heading {
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* ── Controls ── */
+.hs-controls {
+  position: absolute;
+  bottom: 32px;
+  left: 48px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.hs-next-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hs-next-thumb {
+  position: relative;
+  width: 72px;
+  height: 60px;
+  overflow: hidden;
+}
+
+.hs-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hs-border-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hs-border-svg rect {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 264;
+  stroke-dashoffset: 264;
+}
+
+.hs-next-label {
+  font-size: 12px;
+  color: #fff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hs-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.hs-counter__divider { opacity: 0.5; }
+
+.hs-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hs-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .hero-slider {
+    height: 100svh;
+    min-height: 500px;
+  }
+  .hs-content {
+    left: 24px;
+    bottom: 130px;
+  }
+  .hs-heading {
+    font-size: clamp(28px, 8vw, 48px);
+  }
+  .hs-controls {
+    left: 24px;
+    bottom: 24px;
+  }
+}
